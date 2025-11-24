@@ -2,7 +2,6 @@ from datetime import datetime
 from typing import Optional
 
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
-from sqlalchemy import Integer, String, Text, ForeignKey, DateTime, BigInteger
 from sqlalchemy import Integer, String, Text, ForeignKey, DateTime, BigInteger, Boolean
 
 class Base(DeclarativeBase):
@@ -25,7 +24,8 @@ class User(Base):
     link_code: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
     link_expires_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
 
-    guides: Mapped[list["Guide"]] = relationship(back_populates="author")
+    # ✅ ИСПРАВЛЕНО: добавлен foreign_keys
+    guides: Mapped[list["Guide"]] = relationship(back_populates="author", foreign_keys="[Guide.author_id]")
     comments: Mapped[list["Comment"]] = relationship(back_populates="author")
 
     is_admin: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)

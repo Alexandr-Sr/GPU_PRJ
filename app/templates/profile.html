@@ -1,8 +1,12 @@
-
 {% extends 'base.html' %}
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3">
-  <h2 class="m-0">Профиль: {{ user.username }}</h2>
+  <h2 class="m-0">
+    Профиль: {{ user.username }}
+    {% if user.is_admin %}
+    <span class="badge bg-warning text-dark" title="Администратор">👑 Admin</span>
+    {% endif %}
+  </h2>
   {% if session.get('username') == user.username %}
     <span class="badge bg-secondary">Вы</span>
   {% endif %}
@@ -17,7 +21,12 @@
       <img src="{{ g.image_url }}" class="card-img-top guide-cover" alt="cover">
       {% endif %}
       <div class="card-body">
-        <h5 class="card-title">{{ g.title }}</h5>
+        <div class="d-flex align-items-start gap-2 mb-2">
+          <h5 class="card-title m-0">{{ g.title }}</h5>
+          {% if g.verified_by_admin %}
+          <span class="badge bg-success" title="Проверено администратором">✓</span>
+          {% endif %}
+        </div>
         <p class="card-text text-secondary">{{ g.description[:120] }}...</p>
         <a href="{{ url_for('main.guide_detail', gid=g.id) }}" class="stretched-link"></a>
       </div>

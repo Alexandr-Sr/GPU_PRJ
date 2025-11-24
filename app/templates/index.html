@@ -23,6 +23,12 @@
         </div>
       </div>
     </div>
+    {% if guide.verified_by_admin %}
+    <span class="badge bg-success" title="Проверено администратором">✓ Проверено</span>
+    {% endif %}
+    {% if guide.author.is_admin %}
+    <span class="badge bg-warning text-dark">👑 Admin</span>
+    {% endif %}
     {% else %}
       <p class="text-secondary">Пока нет публикаций.</p>
     {% endfor %}
